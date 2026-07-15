@@ -25,6 +25,50 @@ def add_expense():
     print("Expense added successfully!")
 
 
+def view_expenses():
+    if not expenses:
+        print("No expenses found.")
+        return
+
+    print("\n----- Expense List -----")
+    for i, expense in enumerate(expenses, start=1):
+        print(f"{i}. {expense['title']} | ₹{expense['amount']} | {expense['category']}")
+
+
+def delete_expense():
+    if not expenses:
+        print("No expenses to delete.")
+        return
+
+    view_expenses()
+
+    try:
+        index = int(input("Enter expense number to delete: "))
+
+        if 1 <= index <= len(expenses):
+            deleted = expenses.pop(index - 1)
+            print(f"{deleted['title']} deleted successfully!")
+        else:
+            print("Invalid expense number.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+def search_expense():
+    keyword = input("Enter title to search: ").lower()
+
+    found = False
+
+    for expense in expenses:
+        if keyword in expense["title"].lower():
+            print(f"{expense['title']} | ₹{expense['amount']} | {expense['category']}")
+            found = True
+
+    if not found:
+        print("Expense not found.")
+
+
 while True:
     show_menu()
 
@@ -34,13 +78,13 @@ while True:
         add_expense()
 
     elif choice == "2":
-        print("View Expenses selected")
+        view_expenses()
 
     elif choice == "3":
-        print("Delete Expense selected")
+        delete_expense()
 
     elif choice == "4":
-        print("Search Expense selected")
+        search_expense()
 
     elif choice == "5":
         print("Thank you for using Expense Tracker!")
